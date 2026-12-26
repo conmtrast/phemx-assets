@@ -1,44 +1,8 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Phemx · Cyan</title>
-<style>
-body{margin:8vh auto;padding:0 20px;max-width:670px;background:#101525;color:white;font:16px/1.55 monospace}
-h1,small{color:cyan}h1{font-size:38px;margin:0}section{display:flex;gap:14px;margin:26px 0}figure{background:#070b17;flex:1;text-align:center;margin:0;padding:16px 0}img{display:block;max-width:100%;width:180px;margin:auto;image-rendering:pixelated}a{color:cyan}#save{display:inline-block;background:cyan;color:#070b17;padding:12px;font-weight:bold;text-decoration:none}#save[hidden]{display:none}
-</style>
-<small>PHEMX / BALL SKIN / 1001</small><h1>Cyan</h1>
-<section><figure><a href="Phemx-Cyan-200.png"><img alt="Cyan" src="Phemx-Cyan-200.png">200 × 200</a></figure>
-<figure><a href="Phemx-Cyan-2048.png"><img alt="Cyan" src="Phemx-Cyan-2048.png">2048 × 2048</a></figure></section>
-<p id="msg">Verificando imagens…</p><a hidden id="save" download="Phemx-Cyan-1001.json">Baixar JSON para Steamworks</a>
-<script>
-const schema=
-{
-  "appid": 4775510,
-  "items": [
-    {
-      "itemdefid": 1001,
-      "type": "item",
-      "name": "Cyan",
-      "name_brazilian": "Ciano",
-      "description": "A cyan ball skin for Phemx.",
-      "description_brazilian": "Uma skin de bola ciano para Phemx.",
-      "display_type": "Ball Skin",
-      "display_type_brazilian": "Skin de bola",
-      "background_color": "101525",
-      "name_color": "02FFFF",
-      "tradable": false,
-      "marketable": false
-    }
-  ]
-}
-const images=Array.from(document.images),msg=document.querySelector('#msg'),link=document.querySelector('#save')
-async function prepare(){
- if(location.protocol!=='https:'||!location.hostname.endsWith('.github.io')){msg.textContent='Abra a página publicada no GitHub Pages para gerar o JSON com os endereços públicos.';return}
- try{
- await Promise.all(images.map(i=>i.decode()))
- if(images.some((i,n)=>i.naturalWidth!==[200,2048][n]||i.naturalHeight!==i.naturalWidth))throw Error()
- Object.assign(schema.items[0],{icon_url:images[0].src,icon_url_large:images[1].src})
- link.href=URL.createObjectURL(new Blob([JSON.stringify(schema,null,2)],{type:'application/json'}))
- link.hidden=false;msg.textContent='As duas imagens carregaram. O arquivo mantém o ID 1001, com trocas e vendas desativadas.'
- }catch{msg.textContent='Confira os nomes e tamanhos dos dois PNGs na mesma pasta de index.html e recarregue a página.'}
-}
-prepare()
-</script></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phemx</title>
+</head>
+<body></body>
+</html>
